@@ -1,7 +1,10 @@
 {
   "name": "ocr-ready",
-  "version": "0.1.1",
-  "funding": "https://github.com/sponsors/vjymisal0",
+  "version": "0.1.2",
+  "funding": [
+    "https://github.com/sponsors/vjymisal0",
+    "https://buymeacoffee.com/vjymisal0"
+  ],
   "description": "One-call pre-OCR quality gate for document and ID photos: checks blur, exposure, contrast, glare, shadow and skew, then returns pass/fail with reasons and retake hints.",
   "type": "module",
   "main": "./dist/index.cjs",
