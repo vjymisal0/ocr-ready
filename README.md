@@ -127,3 +127,7 @@ Exit codes: `0` all images ready, `1` at least one image not ready, `2` usage or
 ## License
 
 MIT © Vijay Misal
+
+## Support
+
+[Sponsor this project on GitHub](https://github.com/sponsors/vjymisal0).
