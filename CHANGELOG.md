@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.3
+
+- Set the npm `author` field to Vijay Misal (https://github.com/vjymisal0).
+
 ## 0.1.0
 
 - Initial release: `checkOcrReady` and `isOcrReady` run sharpness, exposure, contrast, glare, shadow and skew checks in one call.

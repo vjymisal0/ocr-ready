@@ -1,6 +1,6 @@
 {
   "name": "ocr-ready",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "funding": [
     "https://github.com/sponsors/vjymisal0",
     "https://buymeacoffee.com/vjymisal0"
@@ -57,7 +57,11 @@
     "quality-gate",
     "sharp"
   ],
-  "author": "Vijay Misal <misalvijay153@gmail.com>",
+  "author": {
+    "name": "Vijay Misal",
+    "email": "misalvijay153@gmail.com",
+    "url": "https://github.com/vjymisal0"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/vjymisal0/ocr-ready.git"
