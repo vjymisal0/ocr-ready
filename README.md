@@ -1,9 +1,9 @@
 # ocr-ready 📄
 
-[![npm version](https://img.shields.io/npm/v/ocr-ready.svg?style=flat-square)](https://www.npmjs.com/package/ocr-ready)
+[![npm version](https://img.shields.io/npm/v/ocr-ready.svg)](https://www.npmjs.com/package/ocr-ready)
 [![CI](https://github.com/vjymisal0/ocr-ready/actions/workflows/ci.yml/badge.svg)](https://github.com/vjymisal0/ocr-ready/actions/workflows/ci.yml)
-[![license](https://img.shields.io/npm/l/ocr-ready.svg?style=flat-square)](https://github.com/vjymisal0/ocr-ready/blob/main/LICENSE)
-[![Downloads](https://img.shields.io/npm/dm/ocr-ready.svg?style=flat-square)](https://www.npmjs.com/package/ocr-ready)
+[![license](https://img.shields.io/npm/l/ocr-ready.svg)](https://github.com/vjymisal0/ocr-ready/blob/main/LICENSE)
+[![Downloads](https://img.shields.io/npm/dm/ocr-ready.svg)](https://www.npmjs.com/package/ocr-ready)
 
 > One call to decide whether a document or ID photo is good enough for OCR. Runs six quality checks in parallel and returns **pass/fail**, the **reason** for each failure, and a **retake hint** you can show the user.
 
@@ -126,7 +126,7 @@ Exit codes: `0` all images ready, `1` at least one image not ready, `2` usage or
 
 ## License
 
-MIT © Vijay Misal
+MIT
 
 ## Support
 
