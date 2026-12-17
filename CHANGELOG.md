@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.4
+
+- Update the blur, contrast, exposure, glare, shadow and skew score dependencies to their latest versions.
+- README uses the default badge style.
+
 ## 0.1.3
 
 - Set the npm `author` field to Vijay Misal (https://github.com/vjymisal0).
