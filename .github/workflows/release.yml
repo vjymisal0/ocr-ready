@@ -46,10 +46,9 @@ jobs:
           npm init -y
           npm install "$RUNNER_TEMP/package-artifact"/*.tgz
       # Trusted publishing: npm exchanges the GitHub OIDC token, no NPM_TOKEN needed.
+      # Trusted publishing: npm exchanges the GitHub OIDC token, no NPM_TOKEN needed.
       - name: Publish with provenance
         run: npm publish --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
       - name: Create GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
