@@ -22,7 +22,7 @@ OCR engines (Tesseract, AWS Textract, Google Cloud Vision) rarely refuse a bad p
 | `shadow` | [`shadow-score`](https://www.npmjs.com/package/shadow-score) | a hand or phone shadow covers the page |
 | `skew` | [`skew-score`](https://www.npmjs.com/package/skew-score) | page is tilted in the frame |
 
-The exposure and shadow checks are tuned for paper: a bright white page is not counted as overexposed, and lines of text are not mistaken for shadow.
+The exposure and shadow checks are tuned for paper: a bright page is penalised less than in `exposure-score` itself, and lines of text are smoothed out before shadow is measured. Paper that is pure white in the file still fails: see [Limitations](#limitations).
 
 ## Installation
 
@@ -80,6 +80,8 @@ await checkOcrReady(input, {
 });
 ```
 
+Limits run from 0 to 1, and `maxSkewAngle` from 0 to 45. Out of range values reject with a `RangeError`. An unknown preset, limit or check name, `thresholds` that is not an object, and `skip` that is not a list reject with a `TypeError`. A misspelled option name, such as `threshold`, is ignored.
+
 ### Result
 
 ```ts
@@ -123,6 +125,14 @@ NOT READY scan2.png (score 0.46)
 ```
 
 Exit codes: `0` all images ready, `1` at least one image not ready, `2` usage or read error.
+
+## Limitations
+
+- The scores are rules of thumb, not a promise about OCR accuracy. Try the presets on your own photos and adjust the limits.
+- Pure white paper looks the same as blown-out light. With the default limits, exposure fails once about 8% of the pixels are 251 or brighter, and glare can fail too. For born-digital pages and scans with a pure white background, use `skip: ['exposure', 'glare']`.
+- A page that lies on its side or upside down passes, because its lines still run straight. EXIF orientation is not applied.
+- Transparent pixels count with the color stored under them, which is often black. Flatten the image onto white first.
+- Images smaller than 3x3 pixels reject with an error unless sharpness is skipped.
 
 ## License
 

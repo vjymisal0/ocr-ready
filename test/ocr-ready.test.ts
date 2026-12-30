@@ -3,6 +3,7 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { checkOcrReady, isOcrReady, PRESETS, resolveThresholds } from '../src';
+import sharp from 'sharp';
 import { fixtures } from './fixtures';
 
 describe('ocr-ready', () => {
@@ -83,5 +84,45 @@ describe('ocr-ready', () => {
     expect(() => resolveThresholds('document', { maxGlare: 2 })).toThrow(RangeError);
     expect(() => resolveThresholds('document', { maxSkewAngle: 30 })).not.toThrow();
     expect(() => resolveThresholds('document', { bogus: 1 } as never)).toThrow(/Unknown threshold/);
+  });
+
+  it.each(['toString', 'constructor', '__proto__'])('rejects "%s" as a preset name', async (preset) => {
+    await expect(checkOcrReady(img.clean, { preset: preset as never })).rejects.toThrow(/Unknown preset/);
+  });
+
+  it.each([[0.9], ['0.9'], [true], [null]])('rejects thresholds that are not an object: %j', async (thresholds) => {
+    const error = await checkOcrReady(img.clean, { thresholds: thresholds as never }).catch((e) => e);
+    expect(error).toBeInstanceOf(TypeError);
+    expect(error.message).toMatch(/Thresholds must be an object/);
+  });
+
+  it('rejects a threshold named after an Object method', () => {
+    expect(() => resolveThresholds('document', { toString: 1 } as never)).toThrow(/Unknown threshold/);
+  });
+
+  it.each([['skew'], [3], [{}], [true]])('rejects skip that is not a list: %j', async (skip) => {
+    await expect(checkOcrReady(img.clean, { skip: skip as never })).rejects.toThrow(/Skip must be an array/);
+  });
+
+  it('still accepts null, a Set and repeated names in skip', async () => {
+    expect((await checkOcrReady(img.clean, { skip: null as never })).checks).toHaveLength(6);
+    expect((await checkOcrReady(img.clean, { skip: new Set(['skew']) as never })).checks).toHaveLength(5);
+    expect((await checkOcrReady(img.clean, { skip: ['skew', 'skew'] })).checks).toHaveLength(5);
+  });
+
+  it.each([
+    ['blown-out page on a dark desk', 25, 255, 320, /washed out/],
+    ['black patch on a light page', 200, 0, 160, /too dark/],
+    ['dark photo with one small bright spot', 12, 255, 20, /too dark/],
+  ])('gives the exposure hint for what failed: %s', async (_name, desk, patch, width, hint) => {
+    const grey = (v: number) => ({ r: v, g: v, b: v });
+    const patchImage = await sharp({ create: { width, height: 600, channels: 3, background: grey(patch) } }).png().toBuffer();
+    const image = await sharp({ create: { width: 800, height: 600, channels: 3, background: grey(desk) } })
+      .composite([{ input: patchImage, left: 0, top: 0 }])
+      .png()
+      .toBuffer();
+    const exposure = (await checkOcrReady(image)).checks.find((c) => c.check === 'exposure')!;
+    expect(exposure.pass).toBe(false);
+    expect(exposure.hint).toMatch(hint);
   });
 });

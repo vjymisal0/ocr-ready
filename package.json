@@ -1,6 +1,6 @@
 {
   "name": "ocr-ready",
-  "version": "0.1.4",
+  "version": "0.2.0",
   "funding": [
     "https://github.com/sponsors/vjymisal0",
     "https://buymeacoffee.com/vjymisal0"
@@ -69,7 +69,7 @@
   "bugs": {
     "url": "https://github.com/vjymisal0/ocr-ready/issues"
   },
-  "homepage": "https://github.com/vjymisal0/ocr-ready#readme",
+  "homepage": "https://ocr-ready.vijaymisal.tech",
   "license": "MIT",
   "engines": {
     "node": ">=20.9.0"
@@ -82,12 +82,12 @@
     "access": "public"
   },
   "dependencies": {
-    "blur-score": "^1.0.8",
-    "contrast-score": "^1.1.1",
-    "exposure-score": "^1.0.6",
-    "glare-score": "^1.1.1",
-    "shadow-score": "^1.1.1",
-    "skew-score": "^1.1.1"
+    "blur-score": "^1.1.0",
+    "contrast-score": "^1.2.0",
+    "exposure-score": "^1.1.0",
+    "glare-score": "^1.2.0",
+    "shadow-score": "^1.2.0",
+    "skew-score": "^1.2.0"
   },
   "devDependencies": {
     "@types/node": "^26.6.5",

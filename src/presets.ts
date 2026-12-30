@@ -41,14 +41,17 @@ export const PRESETS: Readonly<Record<PresetName, Readonly<Thresholds>>> = {
  * Merges a preset with user overrides and validates every limit.
  */
 export function resolveThresholds(preset: PresetName, overrides: Partial<Thresholds> = {}): Thresholds {
-  const base = PRESETS[preset];
-  if (!base) {
+  if (!Object.hasOwn(PRESETS, preset)) {
     throw new TypeError(`Unknown preset "${String(preset)}". Expected one of: ${Object.keys(PRESETS).join(', ')}.`);
   }
+  if (overrides === null || typeof overrides !== 'object') {
+    throw new TypeError('Thresholds must be an object.');
+  }
+  const base = PRESETS[preset];
   const merged: Thresholds = { ...base };
   for (const [key, value] of Object.entries(overrides) as [keyof Thresholds, number | undefined][]) {
     if (value === undefined) continue;
-    if (!(key in base)) {
+    if (!Object.hasOwn(base, key)) {
       throw new TypeError(`Unknown threshold "${key}".`);
     }
     const max = key === 'maxSkewAngle' ? 45 : 1;

@@ -15,7 +15,7 @@ export { PRESETS, resolveThresholds };
 // paper is bright by design and full of small dark blocks, so exposure is
 // penalised less for a bright mean and shadow smoothing is widened to wash
 // out text lines before the illumination field is measured.
-const EXPOSURE_TUNING = { deviationWeight: 0.6 };
+const EXPOSURE_TUNING = { clipWeight: 6, deviationWeight: 0.6 };
 const SHADOW_TUNING = { smoothingRadius: 16 };
 
 const round = (n: number, digits = 3) => Number(n.toFixed(digits));
@@ -51,7 +51,12 @@ const RUNNERS: Record<CheckName, Runner> = {
   async exposure(image, t) {
     const info = await getExposureInfo(image, EXPOSURE_TUNING);
     const pass = info.score >= t.minExposure;
-    const tooDark = info.mean < 128;
+    // Clipped pixels can fail a page whose mean points the other way, such as
+    // blown-out paper on a dark desk, so the hint follows the larger penalty.
+    const { clippedShadowsRatio: black, clippedHighlightsRatio: white } = info;
+    const clipping = (black + white) * EXPOSURE_TUNING.clipWeight;
+    const deviation = (Math.abs(info.mean - 128) / 128) * EXPOSURE_TUNING.deviationWeight;
+    const tooDark = clipping > deviation && black !== white ? black > white : info.mean < 128;
     return {
       check: 'exposure',
       pass,
@@ -137,6 +142,10 @@ const RUNNERS: Record<CheckName, Runner> = {
 function validateOptions(options: OcrReadyOptions): void {
   if (options === null || typeof options !== 'object') {
     throw new TypeError('Options must be an object.');
+  }
+  const skip: unknown = options.skip ?? [];
+  if (typeof skip !== 'object' || !(Symbol.iterator in (skip as object))) {
+    throw new TypeError(`Skip must be an array of check names. Expected any of: ${CHECK_NAMES.join(', ')}.`);
   }
   for (const name of options.skip ?? []) {
     if (!CHECK_NAMES.includes(name)) {
